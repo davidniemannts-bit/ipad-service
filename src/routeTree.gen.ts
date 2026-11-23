@@ -10,33 +10,73 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ShellRouteRouteImport } from './routes/_shell/route'
+import { Route as ShellAuftraegeRouteImport } from './routes/_shell/auftraege'
+import { Route as ShellDashboardRouteImport } from './routes/_shell/dashboard'
+import { Route as ShellKundenIndexRouteImport } from './routes/_shell/kunden.index'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ShellRouteRoute = ShellRouteRouteImport.update({
+  id: '/_shell',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ShellAuftraegeRoute = ShellAuftraegeRouteImport.update({
+  id: '/auftraege',
+  path: '/auftraege',
+  getParentRoute: () => ShellRouteRoute,
+} as any)
+const ShellDashboardRoute = ShellDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => ShellRouteRoute,
+} as any)
+const ShellKundenIndexRoute = ShellKundenIndexRouteImport.update({
+  id: '/kunden/',
+  path: '/kunden/',
+  getParentRoute: () => ShellRouteRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/auftraege': typeof ShellAuftraegeRoute
+  '/dashboard': typeof ShellDashboardRoute
+  '/kunden/': typeof ShellKundenIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/auftraege': typeof ShellAuftraegeRoute
+  '/dashboard': typeof ShellDashboardRoute
+  '/kunden': typeof ShellKundenIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_shell': typeof ShellRouteRouteWithChildren
+  '/_shell/auftraege': typeof ShellAuftraegeRoute
+  '/_shell/dashboard': typeof ShellDashboardRoute
+  '/_shell/kunden/': typeof ShellKundenIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/auftraege' | '/dashboard' | '/kunden/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/auftraege' | '/dashboard' | '/kunden'
+  id:
+    | '__root__'
+    | '/'
+    | '/_shell'
+    | '/_shell/auftraege'
+    | '/_shell/dashboard'
+    | '/_shell/kunden/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ShellRouteRoute: typeof ShellRouteRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +88,56 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_shell': {
+      id: '/_shell'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof ShellRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_shell/auftraege': {
+      id: '/_shell/auftraege'
+      path: '/auftraege'
+      fullPath: '/auftraege'
+      preLoaderRoute: typeof ShellAuftraegeRouteImport
+      parentRoute: typeof ShellRouteRoute
+    }
+    '/_shell/dashboard': {
+      id: '/_shell/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof ShellDashboardRouteImport
+      parentRoute: typeof ShellRouteRoute
+    }
+    '/_shell/kunden/': {
+      id: '/_shell/kunden/'
+      path: '/kunden'
+      fullPath: '/kunden/'
+      preLoaderRoute: typeof ShellKundenIndexRouteImport
+      parentRoute: typeof ShellRouteRoute
+    }
   }
 }
 
+interface ShellRouteRouteChildren {
+  ShellAuftraegeRoute: typeof ShellAuftraegeRoute
+  ShellDashboardRoute: typeof ShellDashboardRoute
+  ShellKundenIndexRoute: typeof ShellKundenIndexRoute
+}
+
+const ShellRouteRouteChildren: ShellRouteRouteChildren = {
+  ShellAuftraegeRoute: ShellAuftraegeRoute,
+  ShellDashboardRoute: ShellDashboardRoute,
+  ShellKundenIndexRoute: ShellKundenIndexRoute,
+}
+
+const ShellRouteRouteWithChildren = ShellRouteRoute._addFileChildren(
+  ShellRouteRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ShellRouteRoute: ShellRouteRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

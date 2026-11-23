@@ -73,3 +73,5 @@ export const nowLocalInput = () => {
   d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
   return d.toISOString().slice(0, 16);
 };
+
+export const isAllowedEmail = (email: string) => email.trim().toLowerCase() === ALLOWED_EMAIL;
