@@ -51,14 +51,14 @@ function OrdersPage() {
 
   async function changeStatus(id: string, value: RepairStatus) {
     const { error } = await supabase.from("repair_orders").update({ status: value }).eq("id", id);
-    if (error) return toast.error(errMsg(error));
+    if (error) { toast.error(errMsg(error)); return; }
     toast.success(`Status: ${repairStatus(value).label}`);
     void invalidate();
   }
 
   async function remove(id: string) {
     const { error } = await supabase.from("repair_orders").delete().eq("id", id);
-    if (error) return toast.error(errMsg(error));
+    if (error) { toast.error(errMsg(error)); return; }
     toast.success("Auftrag gelöscht");
     void invalidate();
   }
@@ -165,7 +165,7 @@ function OrderDialog({ open, onOpenChange, order }: { open: boolean; onOpenChang
     };
     const { error } = order ? await supabase.from("repair_orders").update(row).eq("id", order.id) : await supabase.from("repair_orders").insert(row);
     setBusy(false);
-    if (error) return toast.error(errMsg(error));
+    if (error) { toast.error(errMsg(error)); return; }
     toast.success(order ? "Auftrag aktualisiert" : "Auftrag erstellt");
     void invalidate();
     onOpenChange(false);

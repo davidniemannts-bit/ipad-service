@@ -13,7 +13,14 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as ShellRouteRouteImport } from './routes/_shell/route'
 import { Route as ShellAuftraegeRouteImport } from './routes/_shell/auftraege'
 import { Route as ShellDashboardRouteImport } from './routes/_shell/dashboard'
+import { Route as ShellEinstellungenRouteImport } from './routes/_shell/einstellungen'
+import { Route as ShellMeinKontoRouteImport } from './routes/_shell/mein-konto'
+import { Route as ShellPfandRouteImport } from './routes/_shell/pfand'
+import { Route as ShellProdukteRouteImport } from './routes/_shell/produkte'
+import { Route as ShellStatistikenRouteImport } from './routes/_shell/statistiken'
+import { Route as ShellVerkaeufeRouteImport } from './routes/_shell/verkaeufe'
 import { Route as ShellKundenIndexRouteImport } from './routes/_shell/kunden.index'
+import { Route as ShellKundenIdRouteImport } from './routes/_shell/kunden.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -34,9 +41,44 @@ const ShellDashboardRoute = ShellDashboardRouteImport.update({
   path: '/dashboard',
   getParentRoute: () => ShellRouteRoute,
 } as any)
+const ShellEinstellungenRoute = ShellEinstellungenRouteImport.update({
+  id: '/einstellungen',
+  path: '/einstellungen',
+  getParentRoute: () => ShellRouteRoute,
+} as any)
+const ShellMeinKontoRoute = ShellMeinKontoRouteImport.update({
+  id: '/mein-konto',
+  path: '/mein-konto',
+  getParentRoute: () => ShellRouteRoute,
+} as any)
+const ShellPfandRoute = ShellPfandRouteImport.update({
+  id: '/pfand',
+  path: '/pfand',
+  getParentRoute: () => ShellRouteRoute,
+} as any)
+const ShellProdukteRoute = ShellProdukteRouteImport.update({
+  id: '/produkte',
+  path: '/produkte',
+  getParentRoute: () => ShellRouteRoute,
+} as any)
+const ShellStatistikenRoute = ShellStatistikenRouteImport.update({
+  id: '/statistiken',
+  path: '/statistiken',
+  getParentRoute: () => ShellRouteRoute,
+} as any)
+const ShellVerkaeufeRoute = ShellVerkaeufeRouteImport.update({
+  id: '/verkaeufe',
+  path: '/verkaeufe',
+  getParentRoute: () => ShellRouteRoute,
+} as any)
 const ShellKundenIndexRoute = ShellKundenIndexRouteImport.update({
   id: '/kunden/',
   path: '/kunden/',
+  getParentRoute: () => ShellRouteRoute,
+} as any)
+const ShellKundenIdRoute = ShellKundenIdRouteImport.update({
+  id: '/kunden/$id',
+  path: '/kunden/$id',
   getParentRoute: () => ShellRouteRoute,
 } as any)
 
@@ -44,12 +86,26 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auftraege': typeof ShellAuftraegeRoute
   '/dashboard': typeof ShellDashboardRoute
+  '/einstellungen': typeof ShellEinstellungenRoute
+  '/mein-konto': typeof ShellMeinKontoRoute
+  '/pfand': typeof ShellPfandRoute
+  '/produkte': typeof ShellProdukteRoute
+  '/statistiken': typeof ShellStatistikenRoute
+  '/verkaeufe': typeof ShellVerkaeufeRoute
+  '/kunden/$id': typeof ShellKundenIdRoute
   '/kunden/': typeof ShellKundenIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auftraege': typeof ShellAuftraegeRoute
   '/dashboard': typeof ShellDashboardRoute
+  '/einstellungen': typeof ShellEinstellungenRoute
+  '/mein-konto': typeof ShellMeinKontoRoute
+  '/pfand': typeof ShellPfandRoute
+  '/produkte': typeof ShellProdukteRoute
+  '/statistiken': typeof ShellStatistikenRoute
+  '/verkaeufe': typeof ShellVerkaeufeRoute
+  '/kunden/$id': typeof ShellKundenIdRoute
   '/kunden': typeof ShellKundenIndexRoute
 }
 export interface FileRoutesById {
@@ -58,19 +114,55 @@ export interface FileRoutesById {
   '/_shell': typeof ShellRouteRouteWithChildren
   '/_shell/auftraege': typeof ShellAuftraegeRoute
   '/_shell/dashboard': typeof ShellDashboardRoute
+  '/_shell/einstellungen': typeof ShellEinstellungenRoute
+  '/_shell/mein-konto': typeof ShellMeinKontoRoute
+  '/_shell/pfand': typeof ShellPfandRoute
+  '/_shell/produkte': typeof ShellProdukteRoute
+  '/_shell/statistiken': typeof ShellStatistikenRoute
+  '/_shell/verkaeufe': typeof ShellVerkaeufeRoute
+  '/_shell/kunden/$id': typeof ShellKundenIdRoute
   '/_shell/kunden/': typeof ShellKundenIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/auftraege' | '/dashboard' | '/kunden/'
+  fullPaths:
+    | '/'
+    | '/auftraege'
+    | '/dashboard'
+    | '/einstellungen'
+    | '/mein-konto'
+    | '/pfand'
+    | '/produkte'
+    | '/statistiken'
+    | '/verkaeufe'
+    | '/kunden/$id'
+    | '/kunden/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/auftraege' | '/dashboard' | '/kunden'
+  to:
+    | '/'
+    | '/auftraege'
+    | '/dashboard'
+    | '/einstellungen'
+    | '/mein-konto'
+    | '/pfand'
+    | '/produkte'
+    | '/statistiken'
+    | '/verkaeufe'
+    | '/kunden/$id'
+    | '/kunden'
   id:
     | '__root__'
     | '/'
     | '/_shell'
     | '/_shell/auftraege'
     | '/_shell/dashboard'
+    | '/_shell/einstellungen'
+    | '/_shell/mein-konto'
+    | '/_shell/pfand'
+    | '/_shell/produkte'
+    | '/_shell/statistiken'
+    | '/_shell/verkaeufe'
+    | '/_shell/kunden/$id'
     | '/_shell/kunden/'
   fileRoutesById: FileRoutesById
 }
@@ -109,11 +201,60 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ShellDashboardRouteImport
       parentRoute: typeof ShellRouteRoute
     }
+    '/_shell/einstellungen': {
+      id: '/_shell/einstellungen'
+      path: '/einstellungen'
+      fullPath: '/einstellungen'
+      preLoaderRoute: typeof ShellEinstellungenRouteImport
+      parentRoute: typeof ShellRouteRoute
+    }
+    '/_shell/mein-konto': {
+      id: '/_shell/mein-konto'
+      path: '/mein-konto'
+      fullPath: '/mein-konto'
+      preLoaderRoute: typeof ShellMeinKontoRouteImport
+      parentRoute: typeof ShellRouteRoute
+    }
+    '/_shell/pfand': {
+      id: '/_shell/pfand'
+      path: '/pfand'
+      fullPath: '/pfand'
+      preLoaderRoute: typeof ShellPfandRouteImport
+      parentRoute: typeof ShellRouteRoute
+    }
+    '/_shell/produkte': {
+      id: '/_shell/produkte'
+      path: '/produkte'
+      fullPath: '/produkte'
+      preLoaderRoute: typeof ShellProdukteRouteImport
+      parentRoute: typeof ShellRouteRoute
+    }
+    '/_shell/statistiken': {
+      id: '/_shell/statistiken'
+      path: '/statistiken'
+      fullPath: '/statistiken'
+      preLoaderRoute: typeof ShellStatistikenRouteImport
+      parentRoute: typeof ShellRouteRoute
+    }
+    '/_shell/verkaeufe': {
+      id: '/_shell/verkaeufe'
+      path: '/verkaeufe'
+      fullPath: '/verkaeufe'
+      preLoaderRoute: typeof ShellVerkaeufeRouteImport
+      parentRoute: typeof ShellRouteRoute
+    }
     '/_shell/kunden/': {
       id: '/_shell/kunden/'
       path: '/kunden'
       fullPath: '/kunden/'
       preLoaderRoute: typeof ShellKundenIndexRouteImport
+      parentRoute: typeof ShellRouteRoute
+    }
+    '/_shell/kunden/$id': {
+      id: '/_shell/kunden/$id'
+      path: '/kunden/$id'
+      fullPath: '/kunden/$id'
+      preLoaderRoute: typeof ShellKundenIdRouteImport
       parentRoute: typeof ShellRouteRoute
     }
   }
@@ -122,12 +263,26 @@ declare module '@tanstack/react-router' {
 interface ShellRouteRouteChildren {
   ShellAuftraegeRoute: typeof ShellAuftraegeRoute
   ShellDashboardRoute: typeof ShellDashboardRoute
+  ShellEinstellungenRoute: typeof ShellEinstellungenRoute
+  ShellMeinKontoRoute: typeof ShellMeinKontoRoute
+  ShellPfandRoute: typeof ShellPfandRoute
+  ShellProdukteRoute: typeof ShellProdukteRoute
+  ShellStatistikenRoute: typeof ShellStatistikenRoute
+  ShellVerkaeufeRoute: typeof ShellVerkaeufeRoute
+  ShellKundenIdRoute: typeof ShellKundenIdRoute
   ShellKundenIndexRoute: typeof ShellKundenIndexRoute
 }
 
 const ShellRouteRouteChildren: ShellRouteRouteChildren = {
   ShellAuftraegeRoute: ShellAuftraegeRoute,
   ShellDashboardRoute: ShellDashboardRoute,
+  ShellEinstellungenRoute: ShellEinstellungenRoute,
+  ShellMeinKontoRoute: ShellMeinKontoRoute,
+  ShellPfandRoute: ShellPfandRoute,
+  ShellProdukteRoute: ShellProdukteRoute,
+  ShellStatistikenRoute: ShellStatistikenRoute,
+  ShellVerkaeufeRoute: ShellVerkaeufeRoute,
+  ShellKundenIdRoute: ShellKundenIdRoute,
   ShellKundenIndexRoute: ShellKundenIndexRoute,
 }
 

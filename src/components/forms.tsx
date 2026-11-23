@@ -84,7 +84,7 @@ export function CustomerDialog({ open, onOpenChange, customer }: { open: boolean
       ? await supabase.from("customers").update(row).eq("id", customer.id)
       : await supabase.from("customers").insert(row);
     setBusy(false);
-    if (error) return toast.error(errMsg(error));
+    if (error) { toast.error(errMsg(error)); return; }
     toast.success(customer ? "Kunde aktualisiert" : "Kunde angelegt");
     void invalidate();
     onOpenChange(false);

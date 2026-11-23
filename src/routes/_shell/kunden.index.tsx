@@ -29,7 +29,7 @@ function CustomersPage() {
 
   async function remove(id: string) {
     const { error } = await supabase.from("customers").delete().eq("id", id);
-    if (error) return toast.error(errMsg(error));
+    if (error) { toast.error(errMsg(error)); return; }
     toast.success("Kunde gelöscht");
     void invalidate();
   }
