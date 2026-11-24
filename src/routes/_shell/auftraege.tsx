@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { Plus, Search, Wrench, Pencil, Trash2, CalendarClock } from "lucide-react";
@@ -132,14 +132,118 @@ const schema = z.object({
   created: z.string().min(1, "Erstellungsdatum fehlt"),
   due_date: z.string(),
   notes: z.string().trim().max(2000),
+  signature_data: z.string().max(1500000),
 });
 type Form = z.infer<typeof schema>;
 const today = () => new Date().toISOString().slice(0, 10);
 
+function SignaturePad({ value, onChange }: { value: string; onChange: (value: string) => void }) {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const drawing = useRef(false);
+  const [hasSignature, setHasSignature] = useState(Boolean(value));
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.strokeStyle = "#111827";
+    ctx.lineWidth = 2.4;
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    if (value) {
+      const img = new Image();
+      img.onload = () => ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      img.src = value;
+      setHasSignature(true);
+    } else {
+      setHasSignature(false);
+    }
+  }, [value]);
+
+  function point(e: React.PointerEvent<HTMLCanvasElement>) {
+    const canvas = canvasRef.current!;
+    const rect = canvas.getBoundingClientRect();
+    return {
+      x: (e.clientX - rect.left) * (canvas.width / rect.width),
+      y: (e.clientY - rect.top) * (canvas.height / rect.height),
+    };
+  }
+
+  function start(e: React.PointerEvent<HTMLCanvasElement>) {
+    e.preventDefault();
+    const canvas = canvasRef.current!;
+    canvas.setPointerCapture(e.pointerId);
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    const p = point(e);
+    drawing.current = true;
+    ctx.beginPath();
+    ctx.moveTo(p.x, p.y);
+    ctx.lineTo(p.x + 0.1, p.y + 0.1);
+    ctx.stroke();
+    setHasSignature(true);
+  }
+
+  function move(e: React.PointerEvent<HTMLCanvasElement>) {
+    if (!drawing.current) return;
+    e.preventDefault();
+    const ctx = canvasRef.current?.getContext("2d");
+    if (!ctx) return;
+    const p = point(e);
+    ctx.lineTo(p.x, p.y);
+    ctx.stroke();
+  }
+
+  function finish() {
+    if (!drawing.current) return;
+    drawing.current = false;
+    const canvas = canvasRef.current;
+    if (canvas) onChange(canvas.toDataURL("image/png"));
+  }
+
+  function clear() {
+    const canvas = canvasRef.current;
+    const ctx = canvas?.getContext("2d");
+    if (!canvas || !ctx) return;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    setHasSignature(false);
+    onChange("");
+  }
+
+  return (
+    <div className="space-y-2">
+      <div className="overflow-hidden rounded-xl border border-dashed border-border bg-white">
+        <canvas
+          ref={canvasRef}
+          width={900}
+          height={220}
+          aria-label="Feld für handschriftliche Unterschrift"
+          className="block h-36 w-full touch-none cursor-crosshair"
+          onPointerDown={start}
+          onPointerMove={move}
+          onPointerUp={finish}
+          onPointerCancel={finish}
+          onLostPointerCapture={finish}
+        />
+      </div>
+      <div className="flex items-center justify-between gap-2">
+        <span className="text-xs text-muted-foreground">{hasSignature ? "Unterschrift erfasst" : "Hier unterschreiben"}</span>
+        <Button type="button" size="sm" variant="outline" onClick={clear}>Unterschrift löschen</Button>
+      </div>
+    </div>
+  );
+}
+
 function OrderDialog({ open, onOpenChange, order }: { open: boolean; onOpenChange: (o: boolean) => void; order: Order | null }) {
   const { data: customers } = useCustomers();
   const invalidate = useInvalidateAll();
-  const [form, setForm] = useState<Form>({ customer_id: "", device: "iPad", model: "", issue: "", price: "", status: "neu", created: today(), due_date: "", notes: "" });
+  const [form, setForm] = useState<Form>({ customer_id: "", device: "iPad", model: "", issue: "", price: "", status: "neu", created: today(), due_date: "", notes: "", signature_data: "" });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState(false);
 
@@ -147,13 +251,14 @@ function OrderDialog({ open, onOpenChange, order }: { open: boolean; onOpenChang
     if (!open) return;
     setErrors({});
     setForm(order
-      ? { customer_id: order.customer_id, device: order.device, model: order.model ?? "", issue: order.issue, price: String(order.price).replace(".", ","), status: order.status, created: order.created_at.slice(0, 10), due_date: order.due_date ?? "", notes: order.notes ?? "" }
-      : { customer_id: "", device: "iPad", model: "", issue: "", price: "", status: "neu", created: today(), due_date: "", notes: "" });
+      ? { customer_id: order.customer_id, device: order.device, model: order.model ?? "", issue: order.issue, price: String(order.price).replace(".", ","), status: order.status, created: order.created_at.slice(0, 10), due_date: order.due_date ?? "", notes: order.notes ?? "", signature_data: (order as Order & { signature_data?: string | null }).signature_data ?? "" }
+      : { customer_id: "", device: "iPad", model: "", issue: "", price: "", status: "neu", created: today(), due_date: "", notes: "", signature_data: "" });
   }, [open, order]);
 
   const set = (k: keyof Form) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => setForm((f) => ({ ...f, [k]: e.target.value }));
 
   async function save() {
+    if (!order && !form.signature_data) { setErrors((e) => ({ ...e, signature_data: "Bitte lasse den Auftrag handschriftlich unterschreiben." })); return; }
     const p = schema.safeParse(form);
     if (!p.success) return setErrors(zodErrors(p.error));
     const d = p.data;
@@ -162,6 +267,7 @@ function OrderDialog({ open, onOpenChange, order }: { open: boolean; onOpenChang
       customer_id: d.customer_id, device: d.device, model: d.model || null, issue: d.issue, price: num(d.price), status: d.status,
       created_at: new Date(`${d.created}T${order ? order.created_at.slice(11, 19) || "12:00:00" : new Date().toTimeString().slice(0, 8)}`).toISOString(),
       due_date: d.due_date || null, notes: d.notes || null,
+      signature_data: d.signature_data || null,
     };
     const { error } = order ? await supabase.from("repair_orders").update(row).eq("id", order.id) : await supabase.from("repair_orders").insert(row);
     setBusy(false);
@@ -200,6 +306,10 @@ function OrderDialog({ open, onOpenChange, order }: { open: boolean; onOpenChang
         <Field label="Geplante Fertigstellung" error={errors["due_date"]}><Input type="date" value={form.due_date} onChange={set("due_date")} /></Field>
       </div>
       <Field label="Interne Notizen" error={errors["notes"]}><Textarea rows={2} value={form.notes} onChange={set("notes")} /></Field>
+      <Field label="Handschriftliche Unterschrift" error={errors["signature_data"]}>
+        <SignaturePad value={form.signature_data} onChange={(value) => setForm((f) => ({ ...f, signature_data: value }))} />
+        <p className="text-xs text-muted-foreground">Mit Apple Pencil oder Finger im Unterschriftsfeld unterschreiben. Bei neuen Aufträgen ist die Unterschrift erforderlich.</p>
+      </Field>
     </FormDialog>
   );
 }
