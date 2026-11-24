@@ -11,6 +11,21 @@ import { supabase } from "@/integrations/supabase/client";
 import { isAllowedEmail } from "@/lib/app";
 
 type Props = { open: boolean; onOpenChange: (o: boolean) => void };
+
+function GoogleMark() {
+  return <svg viewBox="0 0 48 48" aria-hidden="true" className="h-5 w-5 shrink-0">
+    <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5Z"/>
+    <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.91c-.58 2.96-2.25 5.48-4.73 7.18l7.64 5.93c4.46-4.12 7.16-10.2 7.16-17.58Z"/>
+    <path fill="#FBBC05" d="M10.53 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.87.93 7.52 2.56 10.78l7.97-6.19Z"/>
+    <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.9-5.87l-7.64-5.93c-2.12 1.42-4.84 2.26-8.26 2.26-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48Z"/>
+  </svg>;
+}
+
+function GoogleSignInButton({ onClick, disabled = false }: { onClick: () => void; disabled?: boolean }) {
+  return <Button type="button" variant="outline" className="h-11 w-full justify-center gap-3 border-border bg-white font-medium text-foreground shadow-sm hover:bg-muted/40" disabled={disabled} onClick={onClick}>
+    <GoogleMark /> Mit Google anmelden
+  </Button>;
+}
 function Header({ icon: Icon, title, text }: { icon: typeof Mail; title: string; text: string }) {
   return <DialogHeader><div className="mx-auto mb-2 flex h-12 w-12 items-center justify-center rounded-full bg-primary-soft text-primary"><Icon className="h-5 w-5" /></div><DialogTitle className="text-center">{title}</DialogTitle><DialogDescription className="text-center">{text}</DialogDescription></DialogHeader>;
 }
@@ -36,11 +51,11 @@ export function CustomerLoginDialog({open,onOpenChange}:Props){
   async function sendReset(){setError("");setNotice("");const mail=normalizedEmail();if(!mail)return;setBusy(true);const {error}=await supabase.auth.resetPasswordForEmail(mail,{redirectTo:window.location.origin+"/reparatur-anfrage"});setBusy(false);if(error)return setError("Die Passwort-E-Mail konnte nicht gesendet werden.");setNotice("Wir haben einen Link gesendet. Öffne ihn bitte in dieser App. Danach kannst du unten dein neues Passwort festlegen.");}
   async function sendCode(){setError("");const mail=normalizedEmail();if(!mail)return;setBusy(true);const {error}=await supabase.auth.signInWithOtp({email:mail,options:{shouldCreateUser:true,emailRedirectTo:window.location.origin+"/reparatur-anfrage"}});setBusy(false);if(error)return setError(error.status===429?"Zu viele Anfragen. Bitte kurz warten.":"Code konnte nicht gesendet werden.");setMode("code");toast.success("Einmalcode wurde gesendet.");}
   async function verifyCode(e:React.FormEvent){e.preventDefault();setError("");const mail=normalizedEmail();if(!mail)return;const token=code.replace(/\s/g,"");if(!/^\d{6,10}$/.test(token))return setError("Bitte den Einmalcode eingeben.");setBusy(true);const {error}=await supabase.auth.verifyOtp({email:mail,token,type:"email"});setBusy(false);if(error)return setError("Der Code ist ungültig oder abgelaufen.");return done("Erfolgreich angemeldet.");}
-  async function google(){setError("");setBusy(true);const {error}=await supabase.auth.signInWithOAuth({provider:"google",options:{redirectTo:window.location.origin+"/reparatur-anfrage"}});setBusy(false);if(error)setError("Google-Anmeldung ist derzeit nicht verfügbar.");}
+  async function google(){setError("");setBusy(true);const {error}=await supabase.auth.signInWithOAuth({provider:"google",options:{redirectTo:window.location.origin+"/reparatur-anfrage"}});setBusy(false);if(error)setError("Google-Anmeldung ist noch nicht in Supabase aktiviert oder falsch konfiguriert. Bitte Provider-Einstellungen prüfen.");}
   const title=mode==="signup"?"Kundenkonto erstellen":mode==="reset"?"Passwort festlegen":mode==="code"?"E-Mail-Code eingeben":"Kundenanmeldung";
   const description=mode==="signup"?"Erstelle ein Konto mit eigener E-Mail-Adresse und Passwort.":mode==="reset"?"Fordere einen Link an oder speichere ein neues Passwort nach dem Öffnen des Links.":mode==="code"?"Gib den Code aus deiner E-Mail ein.":"Melde dich mit deinem bestehenden Kundenkonto an.";
   return <Dialog open={open} onOpenChange={o=>{onOpenChange(o);if(!o)reset();}}><DialogContent className="max-w-sm rounded-2xl"><Header icon={mode==="code"?ShieldCheck:Mail} title={title} text={description}/><div className="space-y-3">
-    {(mode==="signin"||mode==="signup")&&<Button type="button" variant="outline" className="h-11 w-full" disabled={busy} onClick={()=>void google()}>Mit Google fortfahren</Button>}
+    {(mode==="signin"||mode==="signup")&&<GoogleSignInButton disabled={busy} onClick={()=>void google()}/>}
     {(mode==="signin"||mode==="signup")&&<p className="text-center text-xs text-muted-foreground">oder mit E-Mail-Adresse</p>}
     {mode==="code"?<form onSubmit={verifyCode} className="space-y-3"><div className="space-y-2"><Label htmlFor="customer-code">Einmalcode</Label><Input id="customer-code" inputMode="numeric" autoComplete="one-time-code" value={code} onChange={e=>setCode(e.target.value)} maxLength={10} className="h-12 text-center text-xl tracking-[0.4em]"/></div>{error&&<p className="text-sm text-destructive">{error}</p>}<Button className="w-full" disabled={busy}>{busy&&<Loader2 className="animate-spin"/>} Code bestätigen</Button></form>:<form onSubmit={submit} className="space-y-3">
       <div className="space-y-2"><Label htmlFor="customer-email">E-Mail-Adresse</Label><Input id="customer-email" type="email" autoComplete="email" required value={email} onChange={e=>setEmail(e.target.value)} className="h-11"/></div>
