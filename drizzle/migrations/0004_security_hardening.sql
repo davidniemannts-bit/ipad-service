@@ -51,5 +51,7 @@ revoke all privileges on table storage.objects from anon;
 -- but updates remain restricted by the existing admin-only RLS policy.
 grant select on public.app_settings to anon, authenticated;
 revoke insert, update, delete on public.app_settings from anon, authenticated;
+-- The existing RLS policy restricts authenticated updates to the admin account.
+grant update on public.app_settings to authenticated;
 
 commit;
