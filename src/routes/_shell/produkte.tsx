@@ -1,17 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Construction } from "lucide-react";
-import { Empty, PageHeader } from "@/components/kit";
-
+import { ProductsPage } from "@/components/admin-pages";
 export const Route = createFileRoute("/_shell/produkte")({
-  head: () => ({ meta: [{ title: "Produkte – iPad Service" }, { name: "description", content: "Produkte im iPad Service." }] }),
-  component: Page,
+ head: () => ({ meta: [{ title: "Produkte – iPad Service" }, { name: "description", content: "Produkte und Lagerbestand verwalten." }] }),
+ component: ProductsPage,
 });
-
-function Page() {
-  return (
-    <>
-      <PageHeader title="Produkte" />
-      <Empty icon={Construction} title="Dieser Bereich ist noch nicht fertig" text="Er wird im nächsten Arbeitsschritt umgesetzt." />
-    </>
-  );
-}
