@@ -58,23 +58,23 @@
 }
 
 :root {
-  --radius: 1rem;
-  --background: oklch(1 0 0);
+  --radius: 1.15rem;
+  --background: oklch(0.975 0.012 255);
   --foreground: oklch(0.21 0.006 285);
-  --surface: oklch(0.975 0.002 264);
+  --surface: oklch(0.955 0.018 255);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.21 0.006 285);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.21 0.006 285);
-  --primary: oklch(0.58 0.2 256);
+  --primary: oklch(0.54 0.19 265);
   --primary-foreground: oklch(0.99 0 0);
-  --primary-soft: oklch(0.95 0.03 256);
+  --primary-soft: oklch(0.93 0.045 265);
   --secondary: oklch(0.96 0.003 264);
   --secondary-foreground: oklch(0.21 0.006 285);
   --muted: oklch(0.965 0.003 264);
   --muted-foreground: oklch(0.52 0.01 270);
-  --accent: oklch(0.955 0.012 256);
-  --accent-foreground: oklch(0.45 0.17 256);
+  --accent: oklch(0.94 0.035 265);
+  --accent-foreground: oklch(0.42 0.16 265);
   --destructive: oklch(0.6 0.22 25);
   --destructive-foreground: oklch(0.99 0 0);
   --destructive-soft: oklch(0.96 0.03 25);
@@ -84,20 +84,20 @@
   --warning-soft: oklch(0.97 0.04 75);
   --border: oklch(0.92 0.004 264);
   --input: oklch(0.9 0.005 264);
-  --ring: oklch(0.58 0.2 256);
-  --chart-1: oklch(0.58 0.2 256);
+  --ring: oklch(0.54 0.19 265);
+  --chart-1: oklch(0.54 0.19 265);
   --chart-2: oklch(0.72 0.12 220);
   --chart-3: oklch(0.6 0.15 150);
   --chart-4: oklch(0.68 0.16 60);
   --chart-5: oklch(0.6 0.22 25);
-  --sidebar: oklch(0.975 0.002 264);
+  --sidebar: oklch(0.955 0.018 255);
   --sidebar-foreground: oklch(0.21 0.006 285);
-  --sidebar-primary: oklch(0.58 0.2 256);
+  --sidebar-primary: oklch(0.54 0.19 265);
   --sidebar-primary-foreground: oklch(0.99 0 0);
-  --sidebar-accent: oklch(0.93 0.004 264);
+  --sidebar-accent: oklch(0.92 0.035 265);
   --sidebar-accent-foreground: oklch(0.21 0.006 285);
   --sidebar-border: oklch(0.92 0.004 264);
-  --sidebar-ring: oklch(0.58 0.2 256);
+  --sidebar-ring: oklch(0.54 0.19 265);
   --shadow-card: 0 1px 2px oklch(0.2 0.01 264 / 0.04), 0 4px 16px oklch(0.2 0.01 264 / 0.05);
   --shadow-elevated: 0 12px 40px -12px oklch(0.2 0.02 264 / 0.18);
 }
@@ -123,4 +123,16 @@
   border: 1px solid var(--color-border);
   border-radius: var(--radius-xl);
   box-shadow: var(--shadow-card);
+}
+
+
+@layer base {
+  ::selection { background: oklch(0.86 0.08 265); color: oklch(0.25 0.06 265); }
+  button, a, input, textarea, select { transition-duration: 180ms; }
+}
+
+@utility card-surface {
+  border-radius: 1.25rem;
+  box-shadow: 0 2px 8px oklch(0.22 0.04 265 / 0.035), 0 12px 32px -20px oklch(0.22 0.04 265 / 0.18);
+  transition: box-shadow 180ms ease, border-color 180ms ease, transform 180ms ease;
 }
