@@ -15,6 +15,7 @@ const nav = [
   { to: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
   { to: "/kunden", label: "Kunden", icon: Users },
   { to: "/auftraege", label: "Aufträge", icon: Wrench },
+  { to: "/reparaturanfragen", label: "Reparaturanfragen", icon: Wrench },
   { to: "/verkaeufe", label: "Verkäufe", icon: ShoppingBag },
   { to: "/produkte", label: "Produkte", icon: Package },
   { to: "/pfand", label: "Pfandverwaltung", icon: Repeat },
@@ -65,8 +66,8 @@ function NavList({ onNavigate, onAdminLogin, onCustomerLogin }: { onNavigate?: (
         </span>
       </button>
       <nav className="mt-2 flex-1 space-y-1 overflow-y-auto">
-        {nav.map(({ to, label, icon: Icon }) => (
-          <Link key={to} to={to} onClick={onNavigate} className={linkClass} activeProps={{ className: activeClass }}>
+        {(admin ? nav : [{ to: "/reparatur-anfrage", label: "Reparatur anfragen", icon: Wrench }]).map(({ to, label, icon: Icon }) => (
+          <Link key={to} to={to as any} onClick={onNavigate} className={linkClass} activeProps={{ className: activeClass }}>
             <Icon className="h-[18px] w-[18px]" />
             {label}
           </Link>
