@@ -269,7 +269,7 @@ function OrderDialog({ open, onOpenChange, order }: { open: boolean; onOpenChang
       due_date: d.due_date || null, notes: d.notes || null,
       signature_data: d.signature_data || null,
     };
-    const { error } = order ? await supabase.from("repair_orders").update(row).eq("id", order.id) : await supabase.from("repair_orders").insert(row);
+    const { error } = order ? await supabase.from("repair_orders").update(row as any).eq("id", order.id) : await supabase.from("repair_orders").insert(row as any);
     setBusy(false);
     if (error) { toast.error(errMsg(error)); return; }
     toast.success(order ? "Auftrag aktualisiert" : "Auftrag erstellt");
