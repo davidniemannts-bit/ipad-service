@@ -43,6 +43,10 @@ grant execute on function public.return_deposit(uuid) to authenticated;
 grant execute on function public.create_loan(uuid, uuid, date, text, text, uuid) to authenticated;
 grant execute on function public.return_loan(uuid) to authenticated;
 
+-- Product files are accessed through signed URLs after application authorization.
+-- Anonymous users must not list, read, upload, replace, or delete storage objects.
+revoke all privileges on table storage.objects from anon;
+
 -- app_settings contains public-facing business details only. Keep public read,
 -- but updates remain restricted by the existing admin-only RLS policy.
 grant select on public.app_settings to anon, authenticated;
