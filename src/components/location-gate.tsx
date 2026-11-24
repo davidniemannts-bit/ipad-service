@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState, type ReactNode } from "react";
+import { useLocation } from "@tanstack/react-router";
 import { Loader2, MapPin, MapPinOff } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { isAtSchool, distanceMeters, SCHOOL_LOCATION } from "@/lib/location";
@@ -10,7 +11,11 @@ const CACHE_MS = 30 * 60 * 1000;
 
 /** Only lets the app run at the Friedensschule Osnabrück (browser location). */
 export function LocationGate({ children }: { children: ReactNode }) {
+  const { pathname } = useLocation();
   const [state, setState] = useState<State>({ kind: "checking" });
+
+  // Public customer entry points must remain reachable from outside the school.
+  if (pathname === "/" || pathname === "/reparatur-anfrage") return <>{children}</>;
 
   const check = useCallback(() => {
     setState({ kind: "checking" });
