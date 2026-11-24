@@ -15,6 +15,20 @@
       "when": 1795421072716,
       "tag": "0001_open_access_without_login",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1795497536225,
+      "tag": "0002_add_cancel_status_and_loan_status",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1795497622784,
+      "tag": "0003_access_control_loans_settings",
+      "breakpoints": true
     }
   ]
 }

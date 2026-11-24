@@ -14,6 +14,114 @@ export type Database = {
   }
   public: {
     Tables: {
+      access_codes: {
+        Row: {
+          attempts: number
+          code_hash: string
+          created_at: string
+          expires_at: string
+          id: string
+          used_at: string | null
+        }
+        Insert: {
+          attempts?: number
+          code_hash: string
+          created_at?: string
+          expires_at: string
+          id?: string
+          used_at?: string | null
+        }
+        Update: {
+          attempts?: number
+          code_hash?: string
+          created_at?: string
+          expires_at?: string
+          id?: string
+          used_at?: string | null
+        }
+        Relationships: []
+      }
+      access_sessions: {
+        Row: {
+          created_at: string
+          expires_at: string
+          id: string
+          method: string
+          token_hash: string
+        }
+        Insert: {
+          created_at?: string
+          expires_at: string
+          id?: string
+          method: string
+          token_hash: string
+        }
+        Update: {
+          created_at?: string
+          expires_at?: string
+          id?: string
+          method?: string
+          token_hash?: string
+        }
+        Relationships: []
+      }
+      app_settings: {
+        Row: {
+          access_session_hours: number
+          address: string | null
+          allow_customer_cancel: boolean
+          allow_customer_requests: boolean
+          company_name: string
+          contact_email: string | null
+          contact_phone: string | null
+          currency: string
+          default_due_days: number
+          id: number
+          loan_default_days: number
+          logo_url: string | null
+          notify_cancellations: boolean
+          notify_new_requests: boolean
+          privacy_note: string | null
+          updated_at: string
+        }
+        Insert: {
+          access_session_hours?: number
+          address?: string | null
+          allow_customer_cancel?: boolean
+          allow_customer_requests?: boolean
+          company_name?: string
+          contact_email?: string | null
+          contact_phone?: string | null
+          currency?: string
+          default_due_days?: number
+          id?: number
+          loan_default_days?: number
+          logo_url?: string | null
+          notify_cancellations?: boolean
+          notify_new_requests?: boolean
+          privacy_note?: string | null
+          updated_at?: string
+        }
+        Update: {
+          access_session_hours?: number
+          address?: string | null
+          allow_customer_cancel?: boolean
+          allow_customer_requests?: boolean
+          company_name?: string
+          contact_email?: string | null
+          contact_phone?: string | null
+          currency?: string
+          default_due_days?: number
+          id?: number
+          loan_default_days?: number
+          logo_url?: string | null
+          notify_cancellations?: boolean
+          notify_new_requests?: boolean
+          privacy_note?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
       customers: {
         Row: {
           address: string | null
@@ -79,6 +187,7 @@ export type Database = {
       deposits: {
         Row: {
           amount: number
+          client_ref: string | null
           customer_id: string
           id: string
           issued_at: string
@@ -91,6 +200,7 @@ export type Database = {
         }
         Insert: {
           amount: number
+          client_ref?: string | null
           customer_id: string
           id?: string
           issued_at?: string
@@ -103,6 +213,7 @@ export type Database = {
         }
         Update: {
           amount?: number
+          client_ref?: string | null
           customer_id?: string
           id?: string
           issued_at?: string
@@ -123,6 +234,72 @@ export type Database = {
           },
           {
             foreignKeyName: "deposits_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      loans: {
+        Row: {
+          client_ref: string | null
+          created_at: string
+          customer_id: string
+          due_date: string | null
+          id: string
+          loan_no: number
+          loaned_at: string
+          notes: string | null
+          product_id: string | null
+          product_name: string
+          returned_at: string | null
+          signature: string
+          signed_at: string
+          status: Database["public"]["Enums"]["loan_status"]
+        }
+        Insert: {
+          client_ref?: string | null
+          created_at?: string
+          customer_id: string
+          due_date?: string | null
+          id?: string
+          loan_no?: never
+          loaned_at?: string
+          notes?: string | null
+          product_id?: string | null
+          product_name: string
+          returned_at?: string | null
+          signature: string
+          signed_at?: string
+          status?: Database["public"]["Enums"]["loan_status"]
+        }
+        Update: {
+          client_ref?: string | null
+          created_at?: string
+          customer_id?: string
+          due_date?: string | null
+          id?: string
+          loan_no?: never
+          loaned_at?: string
+          notes?: string | null
+          product_id?: string | null
+          product_name?: string
+          returned_at?: string | null
+          signature?: string
+          signed_at?: string
+          status?: Database["public"]["Enums"]["loan_status"]
+        }
+        Relationships: [
+          {
+            foreignKeyName: "loans_customer_id_fkey"
+            columns: ["customer_id"]
+            isOneToOne: false
+            referencedRelation: "customers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "loans_product_id_fkey"
             columns: ["product_id"]
             isOneToOne: false
             referencedRelation: "products"
@@ -174,6 +351,9 @@ export type Database = {
       }
       repair_orders: {
         Row: {
+          access_code_hash: string | null
+          cancelled_at: string | null
+          contact_note: string | null
           created_at: string
           customer_id: string
           device: string
@@ -181,13 +361,19 @@ export type Database = {
           id: string
           issue: string
           model: string | null
+          needs_attention: boolean
           notes: string | null
           order_no: number
+          photo_paths: string[]
           picked_up_at: string | null
           price: number
+          source: string
           status: Database["public"]["Enums"]["repair_status"]
         }
         Insert: {
+          access_code_hash?: string | null
+          cancelled_at?: string | null
+          contact_note?: string | null
           created_at?: string
           customer_id: string
           device: string
@@ -195,13 +381,19 @@ export type Database = {
           id?: string
           issue: string
           model?: string | null
+          needs_attention?: boolean
           notes?: string | null
           order_no?: never
+          photo_paths?: string[]
           picked_up_at?: string | null
           price?: number
+          source?: string
           status?: Database["public"]["Enums"]["repair_status"]
         }
         Update: {
+          access_code_hash?: string | null
+          cancelled_at?: string | null
+          contact_note?: string | null
           created_at?: string
           customer_id?: string
           device?: string
@@ -209,10 +401,13 @@ export type Database = {
           id?: string
           issue?: string
           model?: string | null
+          needs_attention?: boolean
           notes?: string | null
           order_no?: never
+          photo_paths?: string[]
           picked_up_at?: string | null
           price?: number
+          source?: string
           status?: Database["public"]["Enums"]["repair_status"]
         }
         Relationships: [
@@ -272,33 +467,55 @@ export type Database = {
       }
       sales: {
         Row: {
+          cancel_reason: string | null
+          cancelled_at: string | null
+          client_ref: string | null
+          corrects_sale_id: string | null
           created_at: string
           customer_id: string | null
           id: string
           notes: string | null
           payment_method: Database["public"]["Enums"]["payment_method"]
+          sale_no: number
           sold_at: string
           total: number
         }
         Insert: {
+          cancel_reason?: string | null
+          cancelled_at?: string | null
+          client_ref?: string | null
+          corrects_sale_id?: string | null
           created_at?: string
           customer_id?: string | null
           id?: string
           notes?: string | null
           payment_method: Database["public"]["Enums"]["payment_method"]
+          sale_no?: never
           sold_at?: string
           total?: number
         }
         Update: {
+          cancel_reason?: string | null
+          cancelled_at?: string | null
+          client_ref?: string | null
+          corrects_sale_id?: string | null
           created_at?: string
           customer_id?: string | null
           id?: string
           notes?: string | null
           payment_method?: Database["public"]["Enums"]["payment_method"]
+          sale_no?: never
           sold_at?: string
           total?: number
         }
         Relationships: [
+          {
+            foreignKeyName: "sales_corrects_sale_id_fkey"
+            columns: ["corrects_sale_id"]
+            isOneToOne: false
+            referencedRelation: "sales"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "sales_customer_id_fkey"
             columns: ["customer_id"]
@@ -313,11 +530,42 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      cancel_sale: {
+        Args: { _reason: string; _sale_id: string }
+        Returns: undefined
+      }
+      correct_sale: {
+        Args: {
+          _client_ref: string
+          _customer_id: string
+          _items: Json
+          _notes: string
+          _payment_method: Database["public"]["Enums"]["payment_method"]
+          _sale_id: string
+          _sold_at: string
+        }
+        Returns: string
+      }
+      create_loan: {
+        Args: {
+          _client_ref: string
+          _customer_id: string
+          _due_date: string
+          _notes: string
+          _product_id: string
+          _signature: string
+        }
+        Returns: string
+      }
+      get_my_data: { Args: never; Returns: Json }
       get_statistics: { Args: never; Returns: Json }
+      has_access: { Args: never; Returns: boolean }
+      is_admin: { Args: never; Returns: boolean }
       is_owner: { Args: never; Returns: boolean }
       issue_deposit: {
         Args: {
           _amount: number
+          _client_ref: string
           _customer_id: string
           _notes: string
           _product_id: string
@@ -326,6 +574,7 @@ export type Database = {
       }
       record_sale: {
         Args: {
+          _client_ref: string
           _customer_id: string
           _items: Json
           _notes: string
@@ -336,9 +585,11 @@ export type Database = {
       }
       refund_deposit: { Args: { _deposit_id: string }; Returns: undefined }
       return_deposit: { Args: { _deposit_id: string }; Returns: undefined }
+      return_loan: { Args: { _loan_id: string }; Returns: undefined }
     }
     Enums: {
       deposit_status: "aktiv" | "zurueckgegeben" | "abgeschlossen"
+      loan_status: "ausgeliehen" | "zurueckgegeben"
       payment_method: "bar" | "karte" | "ueberweisung" | "sonstige"
       product_type: "verkauf" | "pfand" | "leih"
       repair_status:
@@ -347,6 +598,7 @@ export type Database = {
         | "wartet_teile"
         | "fertig"
         | "abgeholt"
+        | "storniert"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -475,6 +727,7 @@ export const Constants = {
   public: {
     Enums: {
       deposit_status: ["aktiv", "zurueckgegeben", "abgeschlossen"],
+      loan_status: ["ausgeliehen", "zurueckgegeben"],
       payment_method: ["bar", "karte", "ueberweisung", "sonstige"],
       product_type: ["verkauf", "pfand", "leih"],
       repair_status: [
@@ -483,6 +736,7 @@ export const Constants = {
         "wartet_teile",
         "fertig",
         "abgeholt",
+        "storniert",
       ],
     },
   },
