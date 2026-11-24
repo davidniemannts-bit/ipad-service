@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, Outlet, useNavigate } from "@tanstack/react-router";
+import { Link, Outlet, useNavigate, useLocation } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
 import {
   LayoutDashboard, Users, Wrench, ShoppingBag, Package, Repeat, BarChart3, Settings, LogOut, Menu, UserRound, UserCircle,
@@ -100,6 +100,10 @@ export function AppShell() {
   const [adminLogin, setAdminLogin] = useState(false);
   const [customerLogin, setCustomerLogin] = useState(false);
   const email = useAuthEmail();
+  const location = useLocation();
+  const navigate = useNavigate();
+  const admin = !!email && isAllowedEmail(email);
+  useEffect(() => { if (!admin && location.pathname !== "/reparatur-anfrage" && location.pathname !== "/mein-konto") navigate({ to: "/reparatur-anfrage", replace: true }); }, [admin, location.pathname, navigate]);
   const navProps = { onAdminLogin: () => setAdminLogin(true), onCustomerLogin: () => setCustomerLogin(true) };
   return (
     <div className="min-h-screen bg-background">
