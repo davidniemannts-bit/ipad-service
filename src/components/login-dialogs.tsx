@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { Loader2, Lock, Mail, ShieldCheck } from "lucide-react";
 import { toast } from "sonner";
@@ -22,6 +22,7 @@ export function AdminLoginDialog({ open, onOpenChange }: Props) {
 type CustomerMode="signin"|"signup"|"reset"|"code";
 export function CustomerLoginDialog({open,onOpenChange}:Props){
   const navigate=useNavigate();const [mode,setMode]=useState<CustomerMode>("signin");const [email,setEmail]=useState("");const [password,setPassword]=useState("");const [confirm,setConfirm]=useState("");const [code,setCode]=useState("");const [error,setError]=useState("");const [notice,setNotice]=useState("");const [busy,setBusy]=useState(false);
+  useEffect(()=>{const {data}=supabase.auth.onAuthStateChange((event,session)=>{if(event==="PASSWORD_RECOVERY"){setMode("reset");setEmail(session?.user.email??"");setNotice("Lege jetzt dein neues Passwort fest.");onOpenChange(true);}});return()=>data.subscription.unsubscribe();},[onOpenChange]);
   function reset(){setMode("signin");setPassword("");setConfirm("");setCode("");setError("");setNotice("");}
   function normalizedEmail(){const p=z.string().trim().toLowerCase().email().max(255).safeParse(email);if(!p.success){setError("Bitte eine gültige E-Mail-Adresse eingeben.");return null;}return p.data;}
   async function done(msg:string){toast.success(msg);onOpenChange(false);reset();navigate({to:"/reparatur-anfrage"});}
