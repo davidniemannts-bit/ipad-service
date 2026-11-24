@@ -30,6 +30,7 @@ function RepairRequestsPage(){
  <div className="grid gap-3">{data.map((r:any)=><Panel key={r.id} className="space-y-3 p-4">
   <div className="flex flex-wrap items-center justify-between gap-2"><div className="font-semibold">{r.first_name} {r.last_name} · {r.device} {r.model??""}</div><Pill tone={r.status==="pending"?"warning":r.status==="approved"?"success":"danger"}>{r.status==="pending"?"Offen":r.status==="approved"?"Genehmigt":"Abgelehnt"}</Pill></div>
   <p className="text-sm">{r.issue}</p><p className="text-sm text-muted-foreground">{r.email}{r.phone?" · "+r.phone:""} · {new Date(r.created_at).toLocaleString("de-DE")}</p>
+  {r.signature_data&&<div className="space-y-1"><p className="text-xs font-medium text-muted-foreground">Kundenunterschrift</p><div className="inline-block rounded-lg border bg-white p-2"><img src={r.signature_data} alt="Handschriftliche Unterschrift des Kunden" className="h-20 max-w-full object-contain"/></div></div>}
   {r.status==="pending"&&<div className="flex gap-2"><Button onClick={()=>void decide(r.id,"approved")}><Check/> Genehmigen</Button><Button variant="destructive" onClick={()=>void decide(r.id,"rejected")}><X/> Ablehnen</Button></div>}
   {r.repair_order_id&&<p className="text-xs text-muted-foreground">Reparaturauftrag wurde angelegt.</p>}
  </Panel>)}</div>}
