@@ -99,11 +99,13 @@ export function AppShell() {
   const [open, setOpen] = useState(false);
   const [adminLogin, setAdminLogin] = useState(false);
   const [customerLogin, setCustomerLogin] = useState(false);
+  const [authReady, setAuthReady] = useState(false);
   const email = useAuthEmail();
   const location = useLocation();
   const navigate = useNavigate();
   const admin = !!email && isAllowedEmail(email);
-  useEffect(() => { if (!admin && location.pathname !== "/reparatur-anfrage" && location.pathname !== "/mein-konto") navigate({ to: "/reparatur-anfrage", replace: true }); }, [admin, location.pathname, navigate]);
+  useEffect(() => { void supabase.auth.getSession().finally(() => setAuthReady(true)); const { data } = supabase.auth.onAuthStateChange(() => setAuthReady(true)); return () => data.subscription.unsubscribe(); }, []);
+  useEffect(() => { if (authReady && !admin && location.pathname !== "/reparatur-anfrage" && location.pathname !== "/mein-konto") navigate({ to: "/reparatur-anfrage", replace: true }); }, [authReady, admin, location.pathname, navigate]);
   const navProps = { onAdminLogin: () => setAdminLogin(true), onCustomerLogin: () => setCustomerLogin(true) };
   return (
     <div className="min-h-screen bg-background">
