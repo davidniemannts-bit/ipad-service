@@ -24,6 +24,7 @@ export const repairStatuses: { value: RepairStatus; label: string; tone: Tone }[
   { value: "wartet_teile", label: "Wartet auf Ersatzteile", tone: "danger" },
   { value: "fertig", label: "Fertig", tone: "success" },
   { value: "abgeholt", label: "Abgeholt", tone: "default" },
+  { value: "storniert", label: "Storniert", tone: "danger" },
 ];
 export const repairStatus = (v: RepairStatus) => repairStatuses.find((s) => s.value === v)!;
 

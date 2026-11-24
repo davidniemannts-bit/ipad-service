@@ -128,7 +128,7 @@ const schema = z.object({
   model: z.string().trim().max(100),
   issue: z.string().trim().min(1, "Fehlerbeschreibung ist erforderlich").max(2000),
   price: moneySchema("Reparaturpreis"),
-  status: z.enum(["neu", "in_bearbeitung", "wartet_teile", "fertig", "abgeholt"]),
+  status: z.enum(["neu", "in_bearbeitung", "wartet_teile", "fertig", "abgeholt", "storniert"]),
   created: z.string().min(1, "Erstellungsdatum fehlt"),
   due_date: z.string(),
   notes: z.string().trim().max(2000),
