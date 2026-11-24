@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { Plus, Search, Pencil, Trash2, Package, ShoppingBag, Repeat, BarChart3, Settings, UserCircle, RefreshCw } from "lucide-react";
@@ -64,6 +64,6 @@ export function SettingsPage(){
 export function AccountPage(){
  const {data:{user}}=supabase.auth.getUser() as unknown as {data:{user:{email?:string}|null}};
  const [email,setEmail]=useState("");
- useMemo(()=>{void supabase.auth.getUser().then(({data})=>setEmail(data.user?.email??""));return null;},[]);
+ useEffect(()=>{void supabase.auth.getUser().then(({data})=>setEmail(data.user?.email??""));},[]);
  return <><PageHeader title="Mein Konto" description="Dein Kundenkonto"/><Panel className="max-w-xl p-5"><div className="flex items-center gap-3"><UserCircle className="h-10 w-10 text-muted-foreground"/><div><p className="font-medium">Angemeldetes Konto</p><p className="text-sm text-muted-foreground">{email||"Nicht angemeldet"}</p></div></div><p className="mt-4 text-sm text-muted-foreground">Kontodaten und Anmeldung werden über Supabase Auth verwaltet.</p><Button className="mt-4" variant="outline" onClick={()=>void supabase.auth.resetPasswordForEmail(email).then(({error})=>error?toast.error(errMsg(error)):toast.success("E-Mail zum Zurücksetzen wurde angefordert."))} disabled={!email}>Passwort zurücksetzen</Button></Panel></>;
 }
