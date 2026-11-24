@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { toast } from "sonner";
 import { CheckCircle2, Eraser, PenLine } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -84,7 +84,7 @@ function RepairRequestPage() {
     if(error){toast.error(error.message.includes("Zu viele")?error.message:"Anfrage konnte nicht gesendet werden. Bitte prüfe deine Angaben und versuche es erneut.");return;}
     setSent(true);
   }
-  if(sent)return <Panel className="mx-auto max-w-2xl space-y-3 p-6 text-center"><CheckCircle2 className="mx-auto h-10 w-10 text-success"/><h1 className="text-2xl font-semibold">Anfrage eingegangen</h1><p className="text-muted-foreground">Vielen Dank! Deine Reparaturanfrage wurde übermittelt. Du erhältst eine Rückmeldung, sobald die Verwaltung sie geprüft hat. Erst nach der Genehmigung wird ein Reparaturauftrag angelegt.</p></Panel>;
+  if(sent)return <Panel className="mx-auto max-w-2xl space-y-4 p-6 text-center"><CheckCircle2 className="mx-auto h-10 w-10 text-success"/><h1 className="text-2xl font-semibold">Anfrage eingegangen</h1><p className="text-muted-foreground">Vielen Dank! Deine Reparaturanfrage wurde übermittelt. Du erhältst eine Rückmeldung, sobald die Verwaltung sie geprüft hat. Erst nach der Genehmigung wird ein Reparaturauftrag angelegt.</p><Button asChild className="mt-2 w-full sm:w-auto"><Link to="/">Zur Startseite</Link></Button></Panel>;
   return <div className="mx-auto max-w-2xl">
     <PageHeader title="Reparatur anfragen" description="Fülle das Formular aus und unterschreibe direkt auf dem Bildschirm. Ein Kundenkonto ist nicht erforderlich."/>
     <Panel className="p-5"><form onSubmit={submit} className="space-y-5">
