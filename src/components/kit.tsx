@@ -20,10 +20,10 @@ export const toneClasses: Record<Tone, string> = {
 
 export function PageHeader({ title, description, action }: { title: string; description?: string; action?: ReactNode }) {
   return (
-    <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+    <div className="mb-8 flex flex-col gap-4 rounded-[1.6rem] border border-white/80 bg-white/65 p-5 shadow-[0_12px_36px_-28px_rgba(35,55,110,0.25)] backdrop-blur-xl sm:flex-row sm:items-end sm:justify-between sm:p-7">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">{title}</h1>
-        {description && <p className="mt-1 text-sm text-muted-foreground">{description}</p>}
+        <h1 className="text-[1.75rem] font-bold tracking-[-0.04em] text-foreground sm:text-[2.15rem]">{title}</h1>
+        {description && <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground sm:text-[15px]">{description}</p>}
       </div>
       {action && <div className="flex flex-wrap gap-2">{action}</div>}
     </div>
@@ -31,7 +31,7 @@ export function PageHeader({ title, description, action }: { title: string; desc
 }
 
 export function Panel({ children, className }: { children: ReactNode; className?: string }) {
-  return <div className={cn("card-surface", className)}>{children}</div>;
+  return <div className={cn("card-surface bg-white/90", className)}>{children}</div>;
 }
 
 export function StatCard({ label, value, icon: Icon, hint, tone = "primary" }: { label: string; value: ReactNode; icon: LucideIcon; hint?: string; tone?: Tone }) {
