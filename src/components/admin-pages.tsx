@@ -14,7 +14,8 @@ import { z } from "zod";
 
 function useRows<T>(key: string, table: "sales" | "deposits" | "loans", orderColumn = "created_at") {
   return useQuery({ queryKey:[key], queryFn: async () => {
-    const {data,error}=await supabase.from(table).select("*").order(orderColumn,{ascending:false});
+    const selection = table === "deposits" ? "id,customer_id,product_id,product_name,amount,status,issued_at,returned_at,refunded_at,notes,client_ref" : "*";
+    const {data,error}=await supabase.from(table).select(selection).order(orderColumn,{ascending:false});
     if(error) throw error; return data as T[];
   }});
 }
