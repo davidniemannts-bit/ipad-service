@@ -35,7 +35,7 @@ begin
   if length(trim(coalesce(_first_name,''))) not between 1 and 100
     or length(trim(coalesce(_last_name,''))) not between 1 and 100
     or length(trim(coalesce(_email,''))) not between 5 and 255
-    or trim(_email) !~* '^[A-Z0-9._%+-]+@[A-Z0-9.-]+\\.[A-Z]{2,}$'
+    or trim(_email) !~* '^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$'
     or length(trim(coalesce(_device,''))) not between 1 and 80
     or length(trim(coalesce(_issue,''))) not between 5 and 2000 then
     raise exception 'Bitte prüfe deine Angaben.';
