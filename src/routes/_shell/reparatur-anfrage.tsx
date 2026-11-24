@@ -8,6 +8,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Field, PageHeader, Panel } from "@/components/kit";
 import { supabase } from "@/integrations/supabase/client";
+import { isAtSchool, distanceMeters, SCHOOL_LOCATION } from "@/lib/location";
 
 export const Route = createFileRoute("/_shell/reparatur-anfrage")({
   head: () => ({ meta: [{ title: "Reparaturanfrage – iPad Service" }] }),
@@ -42,6 +43,30 @@ function RepairRequestPage() {
   }
   function stopDraw(){drawing.current=false;}
   function clearSignature(){const canvas=canvasRef.current;if(canvas){canvas.getContext("2d")?.clearRect(0,0,canvas.width,canvas.height);}setSignatureReady(false);}
+  async function verifySubmissionLocation(): Promise<boolean> {
+    if (!("geolocation" in navigator)) {
+      toast.error("Standortprüfung wird von diesem Gerät nicht unterstützt.");
+      return false;
+    }
+    return new Promise((resolve) => {
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const { latitude, longitude, accuracy } = pos.coords;
+          if (isAtSchool(latitude, longitude, accuracy)) { resolve(true); return; }
+          const meters = distanceMeters(SCHOOL_LOCATION, { lat: latitude, lng: longitude });
+          const distance = meters >= 1000 ? (meters / 1000).toLocaleString("de-DE", { maximumFractionDigits: 1 }) + " km" : Math.round(meters) + " m";
+          toast.error("Die Anfrage kann nur an der Friedensschule Osnabrück eingereicht werden. Aktuelle Entfernung: ca. " + distance + ".");
+          resolve(false);
+        },
+        (err) => {
+          toast.error(err.code === err.PERMISSION_DENIED ? "Bitte erlaube den Standortzugriff, um die Reparaturanfrage einzureichen." : "Dein Standort konnte nicht geprüft werden. Bitte versuche es erneut.");
+          resolve(false);
+        },
+        { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 },
+      );
+    });
+  }
+
   async function submit(e:React.FormEvent){
     e.preventDefault();
     if(!signatureReady){toast.error("Bitte unterschreibe im Unterschriftsfeld.");return;}
@@ -49,6 +74,8 @@ function RepairRequestPage() {
     const signature=canvasRef.current?.toDataURL("image/png");
     if(!signature)return;
     setBusy(true);
+    const locationApproved = await verifySubmissionLocation();
+    if (!locationApproved) { setBusy(false); return; }
     const {error}=await (supabase as any).rpc("submit_repair_request",{
       _first_name:f.first_name,_last_name:f.last_name,_email:f.email,_phone:f.phone,
       _device:f.device,_model:f.model,_issue:f.issue,_signature_data:signature,_privacy_accepted:true,
