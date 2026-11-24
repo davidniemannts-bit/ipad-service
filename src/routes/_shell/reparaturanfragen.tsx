@@ -30,10 +30,19 @@ function RepairRequestsPage(){
   const {data,isLoading,error,refetch,isFetching}=useQuery({
     queryKey:["repair_requests"],
     queryFn:async()=>{
-      const {data,error}=await (supabase as any).from("repair_requests").select("*").order("created_at",{ascending:false});
-      if(error)throw error;
-      return (data??[]) as RepairRequest[];
+      // Never leave the admin screen in an endless spinner if Supabase is unreachable
+      // or the database migration / RLS configuration is incomplete.
+      const request=(supabase as any).from("repair_requests").select("*").order("created_at",{ascending:false});
+      const timeout=new Promise<never>((_,reject)=>setTimeout(
+        ()=>reject(new Error("Zeitüberschreitung beim Laden der Reparaturanfragen. Bitte prüfe die Supabase-Verbindung sowie Migration 0013 und die Admin-Berechtigung.")),
+        15000
+      ));
+      const result=await Promise.race([request,timeout]);
+      if(result.error)throw result.error;
+      return (result.data??[]) as RepairRequest[];
     },
+    retry:false,
+    staleTime:10000,
   });
   const counts=useMemo(()=>({
     pending:(data??[]).filter(r=>r.status==="pending").length,
@@ -73,7 +82,7 @@ function RepairRequestsPage(){
       {([{value:"pending",label:"Offen",count:counts.pending},{value:"all",label:"Alle",count:(data??[]).length},{value:"approved",label:"Genehmigt",count:counts.approved},{value:"rejected",label:"Abgelehnt",count:counts.rejected}] as const).map(t=><Button key={t.value} size="sm" variant={filter===t.value?"default":"outline"} onClick={()=>setFilter(t.value)}>{t.label}<span className="ml-1 opacity-70">{t.count}</span></Button>)}
     </div>
     <div className="relative"><Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"/><Input className="h-11 rounded-xl pl-9" placeholder="Name, E-Mail, Gerät oder Fehler suchen …" value={search} onChange={e=>setSearch(e.target.value)}/></div>
-    {isLoading?<Loading/>:error?<ErrorBox error={error}/>:rows.length===0?
+    {isLoading?<Loading/>:error?<div className="space-y-3"><ErrorBox error={error}/><Button variant="outline" onClick={()=>void refetch()} disabled={isFetching}><RefreshCw className="mr-2 h-4 w-4"/>Erneut versuchen</Button></div>:rows.length===0?
       <Empty icon={Inbox} title={data?.length?"Keine passenden Anfragen":"Noch keine Reparaturanfragen"} text={data?.length?"Ändere den Filter oder Suchbegriff.":"Sobald jemand das öffentliche Reparaturformular absendet, erscheint die Anfrage hier zur Prüfung."}/>:
       <div className="grid gap-4">
         {rows.map(r=><Panel key={r.id} className="space-y-4 p-4 sm:p-5">
