@@ -12,9 +12,9 @@ import { FormDialog, moneySchema, num, useInvalidateAll } from "@/components/for
 import { Empty, ErrorBox, Field, Loading, PageHeader, Panel, Pill, nativeSelect } from "@/components/kit";
 import { z } from "zod";
 
-function useRows<T>(key: string, table: "sales" | "deposits" | "loans") {
+function useRows<T>(key: string, table: "sales" | "deposits" | "loans", orderColumn = "created_at") {
   return useQuery({ queryKey:[key], queryFn: async () => {
-    const {data,error}=await supabase.from(table).select("*").order("created_at",{ascending:false});
+    const {data,error}=await supabase.from(table).select("*").order(orderColumn,{ascending:false});
     if(error) throw error; return data as T[];
   }});
 }
@@ -46,7 +46,7 @@ export function SalesPage(){
 }
 
 export function DepositsPage(){
- const {data,isLoading,error}=useRows<Tables<"deposits">>("deposits","deposits"),invalidate=useInvalidateAll(),{data:customers}=useCustomers();
+ const {data,isLoading,error}=useRows<Tables<"deposits">>("deposits","deposits","issued_at"),invalidate=useInvalidateAll(),{data:customers}=useCustomers();
  async function close(d:Tables<"deposits">){const r=await supabase.rpc("refund_deposit",{_deposit_id:d.id});if(r.error)toast.error(errMsg(r.error));else{toast.success("Pfand zurückerstattet");void invalidate();}}
  return <><PageHeader title="Pfandverwaltung" description="Hinterlegte Beträge getrennt vom Umsatz verwalten"/>{isLoading?<Loading/>:error?<ErrorBox error={error}/>:!data?.length?<Empty icon={Repeat} title="Keine Pfandvorgänge"/>:<Panel className="divide-y overflow-hidden">{data.map(d=><div key={d.id} className="flex flex-wrap items-center justify-between gap-3 p-4"><div><p className="font-medium">{d.product_name}</p><p className="text-xs text-muted-foreground">{customers?.find(c=>c.id===d.customer_id)?.first_name??"Kunde"} · {fmtDateTime(d.issued_at)}</p><Pill tone={depositStatus(d.status).tone}>{depositStatus(d.status).label}</Pill></div><div className="flex items-center gap-3"><b>{eur(d.amount)}</b>{d.status==="aktiv"&&<Button size="sm" onClick={()=>void close(d)}>Pfand erstatten</Button>}</div></div>)}</Panel>}</>;
 }
