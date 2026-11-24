@@ -127,6 +127,9 @@ export function CustomerLoginDialog({ open, onOpenChange }: Props) {
           text={step === "email" ? "Gib deine E-Mail-Adresse ein. Du erhältst einen Einmalcode." : `Wir haben einen Code an ${email.trim()} gesendet.`}
         />
         {step === "email" ? (
+          <div className="space-y-3">
+            <Button type="button" variant="outline" className="h-11 w-full" disabled={busy} onClick={async () => { setBusy(true); const { error } = await supabase.auth.signInWithOAuth({ provider: "google", options: { redirectTo: `${window.location.origin}/mein-konto` } }); setBusy(false); if (error) setError("Google-Anmeldung ist derzeit nicht verfügbar."); }}>Mit Google anmelden</Button>
+            <p className="text-center text-xs text-muted-foreground">oder mit E-Mail-Adresse</p>
           <form onSubmit={submitEmail} className="space-y-4">
             <div className="space-y-2">
               <Label htmlFor="customer-email">E-Mail-Adresse</Label>
@@ -137,6 +140,7 @@ export function CustomerLoginDialog({ open, onOpenChange }: Props) {
               {busy && <Loader2 className="animate-spin" />} Code senden
             </Button>
           </form>
+          </div>
         ) : (
           <form onSubmit={submitCode} className="space-y-4">
             <div className="space-y-2">
