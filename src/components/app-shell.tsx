@@ -103,7 +103,7 @@ export function AppShell() {
   const location = useLocation();
   const navigate = useNavigate();
   const admin = !!email && isAllowedEmail(email);
-  useEffect(() => { const check = async () => { const { data } = await supabase.auth.getSession(); if (!isAllowedEmail(data.session?.user.email ?? "") && location.pathname !== "/reparatur-anfrage" && location.pathname !== "/mein-konto") navigate({ to: "/reparatur-anfrage", replace: true }); }; void check(); const { data } = supabase.auth.onAuthStateChange((_event, session) => { setAuthReady(true); if (!isAllowedEmail(session?.user.email ?? "") && location.pathname !== "/reparatur-anfrage" && location.pathname !== "/mein-konto") navigate({ to: "/reparatur-anfrage", replace: true }); }); return () => data.subscription.unsubscribe(); }, [location.pathname, navigate]);
+  useEffect(() => { const check = async () => { const { data } = await supabase.auth.getSession(); if (!isAllowedEmail(data.session?.user.email ?? "") && location.pathname !== "/reparatur-anfrage" && location.pathname !== "/mein-konto") navigate({ to: "/reparatur-anfrage", replace: true }); }; void check(); const { data } = supabase.auth.onAuthStateChange((_event, session) => { if (!isAllowedEmail(session?.user.email ?? "") && location.pathname !== "/reparatur-anfrage" && location.pathname !== "/mein-konto") navigate({ to: "/reparatur-anfrage", replace: true }); }); return () => data.subscription.unsubscribe(); }, [location.pathname, navigate]);
   const navProps = { onAdminLogin: () => setAdminLogin(true), onCustomerLogin: () => setCustomerLogin(true) };
   return (
     <div className="min-h-screen bg-background">
