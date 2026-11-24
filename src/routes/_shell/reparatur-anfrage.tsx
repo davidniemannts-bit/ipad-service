@@ -109,7 +109,7 @@ function RepairRequestPage() {
       </section>
       <div className="flex items-start gap-2 rounded-lg bg-muted/50 p-3"><Checkbox id="privacy-consent" checked={privacyAccepted} onCheckedChange={v=>setPrivacyAccepted(v===true)}/><label htmlFor="privacy-consent" className="text-sm leading-relaxed">Ich bestätige, dass meine Angaben zur Bearbeitung dieser Reparaturanfrage verwendet werden dürfen. *</label></div>
       <p className="text-xs text-muted-foreground">Mit dem Absenden entsteht noch kein Reparaturauftrag. Die Verwaltung prüft deine Anfrage und genehmigt oder lehnt sie ab.</p>
-      <Button type="submit" className="w-full" disabled={busy}>{busy?"Anfrage wird übermittelt …":"Reparaturanfrage verbindlich einreichen"}</Button>
+      <Button type="submit" className="w-full" disabled={busy}>{busy?"Anfrage wird übermittelt …":"Reparatur anfragen"}</Button>
     </form></Panel>
   </div>;
 }
