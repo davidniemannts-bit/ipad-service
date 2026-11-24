@@ -106,11 +106,16 @@ function OrdersPage() {
                     {repairStatuses.map((s) => <option key={s.value} value={s.value}>{s.label}</option>)}
                   </select>
                   <Button size="sm" variant="outline" onClick={() => { setEditing(o); setOpen(true); }}><Pencil /> Bearbeiten</Button>
-                  <Confirm
-                    trigger={<Button size="sm" variant="ghost" aria-label="Löschen"><Trash2 className="text-destructive" /></Button>}
-                    title="Auftrag löschen?" description={`Auftrag #${o.order_no} wird dauerhaft gelöscht.`} confirmLabel="Löschen" destructive
-                    onConfirm={() => void remove(o.id)}
-                  />
+                  {(["fertig", "abgeholt", "storniert"] as RepairStatus[]).includes(o.status) && (
+                    <Confirm
+                      trigger={<Button size="sm" variant="ghost" aria-label="Erledigten oder stornierten Auftrag löschen"><Trash2 className="text-destructive" /></Button>}
+                      title="Auftrag endgültig löschen?"
+                      description={`Der ${o.status === "storniert" ? "stornierte" : "erledigte"} Auftrag #${o.order_no} wird dauerhaft gelöscht. Diese Aktion kann nicht rückgängig gemacht werden.`}
+                      confirmLabel="Endgültig löschen"
+                      destructive
+                      onConfirm={() => void remove(o.id)}
+                    />
+                  )}
                 </div>
               </Panel>
             );
