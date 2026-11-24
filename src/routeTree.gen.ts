@@ -115,6 +115,8 @@ export interface FileRoutesByTo {
   '/dashboard': typeof ShellDashboardRoute
   '/einstellungen': typeof ShellEinstellungenRoute
   '/mein-konto': typeof ShellMeinKontoRoute
+  '/reparatur-anfrage': typeof ShellReparaturAnfrageRoute
+  '/reparaturanfragen': typeof ShellReparaturanfragenRoute
   '/pfand': typeof ShellPfandRoute
   '/produkte': typeof ShellProdukteRoute
   '/statistiken': typeof ShellStatistikenRoute
