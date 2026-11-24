@@ -18,7 +18,7 @@ function RepairRequestPage() {
   const [sent,setSent]=useState(false);
   async function submit(e:React.FormEvent){
     e.preventDefault(); setBusy(true);
-    const {error}=await supabase.rpc("submit_repair_request",{
+    const {error}=await (supabase as any).rpc("submit_repair_request",{
       _first_name:f.first_name,_last_name:f.last_name,_email:f.email,_phone:f.phone,
       _device:f.device,_model:f.model,_issue:f.issue,_signature_data:null,
     });
