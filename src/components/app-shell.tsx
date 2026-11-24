@@ -56,10 +56,10 @@ function NavList({ onNavigate, onAdminLogin, onCustomerLogin }: { onNavigate?: (
       <button
         type="button"
         onClick={() => { if (!email) { onNavigate?.(); onAdminLogin(); } }}
-        className="mb-5 flex items-center gap-3 rounded-2xl bg-white/75 px-3 py-4 text-left shadow-sm ring-1 ring-black/[0.03]"
+        className="mb-5 flex min-h-[88px] items-center gap-3 rounded-2xl bg-white/75 px-3 py-3 text-left shadow-sm ring-1 ring-black/[0.03]"
         aria-label={email ? "iPad Service" : "iPad Service Anmeldung"}
       >
-        <img src={logo.url} alt="" className="h-10 w-10 rounded-xl object-contain transition-transform active:scale-90" />
+        <img src={logo.url} alt="" className="h-14 w-14 shrink-0 object-contain object-center p-1 transition-transform active:scale-95" />
         <span>
           <span className="block text-[17px] font-bold leading-tight tracking-tight">iPad Service</span>
           {email && <span className="block text-xs text-success">{admin ? "Admin angemeldet" : "Kunde angemeldet"}</span>}
@@ -115,7 +115,7 @@ export function AppShell() {
           <Menu className="h-5 w-5" />
         </button>
         <button type="button" onClick={() => !email && setAdminLogin(true)} className="flex items-center gap-2.5" aria-label="iPad Service Anmeldung">
-          <img src={logo.url} alt="" className="h-8 w-8 rounded-lg" />
+          <img src={logo.url} alt="" className="h-11 w-11 shrink-0 object-contain object-center p-1" />
           <span className="text-[15px] font-bold tracking-tight">iPad Service</span>
         </button>
         {!email && (
