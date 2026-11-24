@@ -19,7 +19,7 @@ function useRows<T>(key: string, table: "sales" | "deposits" | "loans", orderCol
     if(error) throw error; return data as T[];
   }});
 }
-const ProductSchema=z.object({name:z.string().trim().min(1).max(120),description:z.string().trim().max(1000),category:z.string().trim().max(80),product_type:z.enum(["verkauf","pfand","leih"]),price:moneySchema("Preis"),deposit_amount:moneySchema("Pfand"),stock:z.string().regex(/^\\d+$/,"Bestand muss eine ganze Zahl sein")});
+const ProductSchema=z.object({name:z.string().trim().min(1).max(120),description:z.string().trim().max(1000),category:z.string().trim().max(80),product_type:z.enum(["verkauf","pfand","leih"]),price:moneySchema("Preis"),deposit_amount:moneySchema("Pfand"),stock:z.string().trim().regex(/^[0-9]+$/,"Bestand muss eine ganze Zahl sein")});
 type ProductForm=z.infer<typeof ProductSchema>;
 export function ProductsPage(){
  const {data,isLoading,error}=useProducts(), invalidate=useInvalidateAll();
