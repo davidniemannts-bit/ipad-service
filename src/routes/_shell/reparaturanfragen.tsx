@@ -14,13 +14,13 @@ export const Route = createFileRoute("/_shell/reparaturanfragen")({
 
 function RepairRequestsPage(){
  const {data,isLoading,error,refetch}=useQuery({queryKey:["repair_requests"],queryFn:async()=>{
-   const r=await supabase.from("repair_requests").select("*").order("created_at",{ascending:false});
+   const r=await (supabase as any).from("repair_requests").select("*").order("created_at",{ascending:false});
    if(r.error)throw r.error; return r.data;
  }});
  const invalidate=useInvalidateAll();
  async function decide(id:string,decision:"approved"|"rejected"){
    const note=decision==="rejected"?"Von der Verwaltung abgelehnt":null;
-   const {error}=await supabase.rpc("decide_repair_request",{_request_id:id,_decision:decision,_note:note});
+   const {error}=await (supabase as any).rpc("decide_repair_request",{_request_id:id,_decision:decision,_note:note});
    if(error){toast.error(error.message.includes("bereits")?error.message:"Entscheidung konnte nicht gespeichert werden.");return;}
    toast.success(decision==="approved"?"Anfrage genehmigt – Reparaturauftrag wurde angelegt.":"Anfrage abgelehnt.");
    await refetch(); void invalidate();
