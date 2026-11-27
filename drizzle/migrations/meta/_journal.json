@@ -29,6 +29,13 @@
       "when": 1795497622784,
       "tag": "0003_access_control_loans_settings",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1795764250601,
+      "tag": "0004_restrict_app_settings_read",
+      "breakpoints": true
     }
   ]
 }
