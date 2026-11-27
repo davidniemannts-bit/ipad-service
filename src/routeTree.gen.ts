@@ -16,9 +16,9 @@ import { Route as ShellDashboardRouteImport } from './routes/_shell/dashboard'
 import { Route as ShellEinstellungenRouteImport } from './routes/_shell/einstellungen'
 import { Route as ShellMeinKontoRouteImport } from './routes/_shell/mein-konto'
 import { Route as ShellPfandRouteImport } from './routes/_shell/pfand'
+import { Route as ShellProdukteRouteImport } from './routes/_shell/produkte'
 import { Route as ShellReparaturAnfrageRouteImport } from './routes/_shell/reparatur-anfrage'
 import { Route as ShellReparaturanfragenRouteImport } from './routes/_shell/reparaturanfragen'
-import { Route as ShellProdukteRouteImport } from './routes/_shell/produkte'
 import { Route as ShellStatistikenRouteImport } from './routes/_shell/statistiken'
 import { Route as ShellVerkaeufeRouteImport } from './routes/_shell/verkaeufe'
 import { Route as ShellKundenIndexRouteImport } from './routes/_shell/kunden.index'
@@ -53,16 +53,6 @@ const ShellMeinKontoRoute = ShellMeinKontoRouteImport.update({
   path: '/mein-konto',
   getParentRoute: () => ShellRouteRoute,
 } as any)
-const ShellReparaturAnfrageRoute = ShellReparaturAnfrageRouteImport.update({
-  id: '/reparatur-anfrage',
-  path: '/reparatur-anfrage',
-  getParentRoute: () => ShellRouteRoute,
-} as any)
-const ShellReparaturanfragenRoute = ShellReparaturanfragenRouteImport.update({
-  id: '/reparaturanfragen',
-  path: '/reparaturanfragen',
-  getParentRoute: () => ShellRouteRoute,
-} as any)
 const ShellPfandRoute = ShellPfandRouteImport.update({
   id: '/pfand',
   path: '/pfand',
@@ -71,6 +61,16 @@ const ShellPfandRoute = ShellPfandRouteImport.update({
 const ShellProdukteRoute = ShellProdukteRouteImport.update({
   id: '/produkte',
   path: '/produkte',
+  getParentRoute: () => ShellRouteRoute,
+} as any)
+const ShellReparaturAnfrageRoute = ShellReparaturAnfrageRouteImport.update({
+  id: '/reparatur-anfrage',
+  path: '/reparatur-anfrage',
+  getParentRoute: () => ShellRouteRoute,
+} as any)
+const ShellReparaturanfragenRoute = ShellReparaturanfragenRouteImport.update({
+  id: '/reparaturanfragen',
+  path: '/reparaturanfragen',
   getParentRoute: () => ShellRouteRoute,
 } as any)
 const ShellStatistikenRoute = ShellStatistikenRouteImport.update({
@@ -100,10 +100,10 @@ export interface FileRoutesByFullPath {
   '/dashboard': typeof ShellDashboardRoute
   '/einstellungen': typeof ShellEinstellungenRoute
   '/mein-konto': typeof ShellMeinKontoRoute
-  '/reparatur-anfrage': typeof ShellReparaturAnfrageRoute
-  '/reparaturanfragen': typeof ShellReparaturanfragenRoute
   '/pfand': typeof ShellPfandRoute
   '/produkte': typeof ShellProdukteRoute
+  '/reparatur-anfrage': typeof ShellReparaturAnfrageRoute
+  '/reparaturanfragen': typeof ShellReparaturanfragenRoute
   '/statistiken': typeof ShellStatistikenRoute
   '/verkaeufe': typeof ShellVerkaeufeRoute
   '/kunden/$id': typeof ShellKundenIdRoute
@@ -115,10 +115,10 @@ export interface FileRoutesByTo {
   '/dashboard': typeof ShellDashboardRoute
   '/einstellungen': typeof ShellEinstellungenRoute
   '/mein-konto': typeof ShellMeinKontoRoute
-  '/reparatur-anfrage': typeof ShellReparaturAnfrageRoute
-  '/reparaturanfragen': typeof ShellReparaturanfragenRoute
   '/pfand': typeof ShellPfandRoute
   '/produkte': typeof ShellProdukteRoute
+  '/reparatur-anfrage': typeof ShellReparaturAnfrageRoute
+  '/reparaturanfragen': typeof ShellReparaturanfragenRoute
   '/statistiken': typeof ShellStatistikenRoute
   '/verkaeufe': typeof ShellVerkaeufeRoute
   '/kunden/$id': typeof ShellKundenIdRoute
@@ -132,10 +132,10 @@ export interface FileRoutesById {
   '/_shell/dashboard': typeof ShellDashboardRoute
   '/_shell/einstellungen': typeof ShellEinstellungenRoute
   '/_shell/mein-konto': typeof ShellMeinKontoRoute
-  '/_shell/reparatur-anfrage': typeof ShellReparaturAnfrageRoute
-  '/_shell/reparaturanfragen': typeof ShellReparaturanfragenRoute
   '/_shell/pfand': typeof ShellPfandRoute
   '/_shell/produkte': typeof ShellProdukteRoute
+  '/_shell/reparatur-anfrage': typeof ShellReparaturAnfrageRoute
+  '/_shell/reparaturanfragen': typeof ShellReparaturanfragenRoute
   '/_shell/statistiken': typeof ShellStatistikenRoute
   '/_shell/verkaeufe': typeof ShellVerkaeufeRoute
   '/_shell/kunden/$id': typeof ShellKundenIdRoute
@@ -149,10 +149,10 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/einstellungen'
     | '/mein-konto'
-    | '/reparatur-anfrage'
-    | '/reparaturanfragen'
     | '/pfand'
     | '/produkte'
+    | '/reparatur-anfrage'
+    | '/reparaturanfragen'
     | '/statistiken'
     | '/verkaeufe'
     | '/kunden/$id'
@@ -166,6 +166,8 @@ export interface FileRouteTypes {
     | '/mein-konto'
     | '/pfand'
     | '/produkte'
+    | '/reparatur-anfrage'
+    | '/reparaturanfragen'
     | '/statistiken'
     | '/verkaeufe'
     | '/kunden/$id'
@@ -178,10 +180,10 @@ export interface FileRouteTypes {
     | '/_shell/dashboard'
     | '/_shell/einstellungen'
     | '/_shell/mein-konto'
-    | '/_shell/reparatur-anfrage'
-    | '/_shell/reparaturanfragen'
     | '/_shell/pfand'
     | '/_shell/produkte'
+    | '/_shell/reparatur-anfrage'
+    | '/_shell/reparaturanfragen'
     | '/_shell/statistiken'
     | '/_shell/verkaeufe'
     | '/_shell/kunden/$id'
@@ -237,20 +239,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ShellMeinKontoRouteImport
       parentRoute: typeof ShellRouteRoute
     }
-    '/_shell/reparatur-anfrage': {
-      id: '/_shell/reparatur-anfrage'
-      path: '/reparatur-anfrage'
-      fullPath: '/reparatur-anfrage'
-      preLoaderRoute: typeof ShellReparaturAnfrageRouteImport
-      parentRoute: typeof ShellRouteRoute
-    }
-    '/_shell/reparaturanfragen': {
-      id: '/_shell/reparaturanfragen'
-      path: '/reparaturanfragen'
-      fullPath: '/reparaturanfragen'
-      preLoaderRoute: typeof ShellReparaturanfragenRouteImport
-      parentRoute: typeof ShellRouteRoute
-    }
     '/_shell/pfand': {
       id: '/_shell/pfand'
       path: '/pfand'
@@ -263,6 +251,20 @@ declare module '@tanstack/react-router' {
       path: '/produkte'
       fullPath: '/produkte'
       preLoaderRoute: typeof ShellProdukteRouteImport
+      parentRoute: typeof ShellRouteRoute
+    }
+    '/_shell/reparatur-anfrage': {
+      id: '/_shell/reparatur-anfrage'
+      path: '/reparatur-anfrage'
+      fullPath: '/reparatur-anfrage'
+      preLoaderRoute: typeof ShellReparaturAnfrageRouteImport
+      parentRoute: typeof ShellRouteRoute
+    }
+    '/_shell/reparaturanfragen': {
+      id: '/_shell/reparaturanfragen'
+      path: '/reparaturanfragen'
+      fullPath: '/reparaturanfragen'
+      preLoaderRoute: typeof ShellReparaturanfragenRouteImport
       parentRoute: typeof ShellRouteRoute
     }
     '/_shell/statistiken': {
@@ -301,10 +303,10 @@ interface ShellRouteRouteChildren {
   ShellDashboardRoute: typeof ShellDashboardRoute
   ShellEinstellungenRoute: typeof ShellEinstellungenRoute
   ShellMeinKontoRoute: typeof ShellMeinKontoRoute
-  ShellReparaturAnfrageRoute: typeof ShellReparaturAnfrageRoute
-  ShellReparaturanfragenRoute: typeof ShellReparaturanfragenRoute
   ShellPfandRoute: typeof ShellPfandRoute
   ShellProdukteRoute: typeof ShellProdukteRoute
+  ShellReparaturAnfrageRoute: typeof ShellReparaturAnfrageRoute
+  ShellReparaturanfragenRoute: typeof ShellReparaturanfragenRoute
   ShellStatistikenRoute: typeof ShellStatistikenRoute
   ShellVerkaeufeRoute: typeof ShellVerkaeufeRoute
   ShellKundenIdRoute: typeof ShellKundenIdRoute
@@ -316,10 +318,10 @@ const ShellRouteRouteChildren: ShellRouteRouteChildren = {
   ShellDashboardRoute: ShellDashboardRoute,
   ShellEinstellungenRoute: ShellEinstellungenRoute,
   ShellMeinKontoRoute: ShellMeinKontoRoute,
-  ShellReparaturAnfrageRoute: ShellReparaturAnfrageRoute,
-  ShellReparaturanfragenRoute: ShellReparaturanfragenRoute,
   ShellPfandRoute: ShellPfandRoute,
   ShellProdukteRoute: ShellProdukteRoute,
+  ShellReparaturAnfrageRoute: ShellReparaturAnfrageRoute,
+  ShellReparaturanfragenRoute: ShellReparaturanfragenRoute,
   ShellStatistikenRoute: ShellStatistikenRoute,
   ShellVerkaeufeRoute: ShellVerkaeufeRoute,
   ShellKundenIdRoute: ShellKundenIdRoute,
