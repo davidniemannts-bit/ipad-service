@@ -367,6 +367,7 @@ export type Database = {
           photo_paths: string[]
           picked_up_at: string | null
           price: number
+          signature_data: string | null
           source: string
           status: Database["public"]["Enums"]["repair_status"]
         }
@@ -387,6 +388,7 @@ export type Database = {
           photo_paths?: string[]
           picked_up_at?: string | null
           price?: number
+          signature_data?: string | null
           source?: string
           status?: Database["public"]["Enums"]["repair_status"]
         }
@@ -407,6 +409,7 @@ export type Database = {
           photo_paths?: string[]
           picked_up_at?: string | null
           price?: number
+          signature_data?: string | null
           source?: string
           status?: Database["public"]["Enums"]["repair_status"]
         }
@@ -416,6 +419,71 @@ export type Database = {
             columns: ["customer_id"]
             isOneToOne: false
             referencedRelation: "customers"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      repair_requests: {
+        Row: {
+          created_at: string
+          customer_user_id: string | null
+          decided_at: string | null
+          decision_note: string | null
+          device: string
+          email: string
+          first_name: string
+          id: string
+          issue: string
+          last_name: string
+          model: string | null
+          phone: string | null
+          privacy_accepted_at: string | null
+          repair_order_id: string | null
+          signature_data: string | null
+          status: string
+        }
+        Insert: {
+          created_at?: string
+          customer_user_id?: string | null
+          decided_at?: string | null
+          decision_note?: string | null
+          device: string
+          email: string
+          first_name: string
+          id?: string
+          issue: string
+          last_name: string
+          model?: string | null
+          phone?: string | null
+          privacy_accepted_at?: string | null
+          repair_order_id?: string | null
+          signature_data?: string | null
+          status?: string
+        }
+        Update: {
+          created_at?: string
+          customer_user_id?: string | null
+          decided_at?: string | null
+          decision_note?: string | null
+          device?: string
+          email?: string
+          first_name?: string
+          id?: string
+          issue?: string
+          last_name?: string
+          model?: string | null
+          phone?: string | null
+          privacy_accepted_at?: string | null
+          repair_order_id?: string | null
+          signature_data?: string | null
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "repair_requests_repair_order_id_fkey"
+            columns: ["repair_order_id"]
+            isOneToOne: false
+            referencedRelation: "repair_orders"
             referencedColumns: ["id"]
           },
         ]
@@ -557,6 +625,10 @@ export type Database = {
         }
         Returns: string
       }
+      decide_repair_request: {
+        Args: { _decision: string; _note?: string; _request_id: string }
+        Returns: string
+      }
       get_my_data: { Args: never; Returns: Json }
       get_statistics: { Args: never; Returns: Json }
       has_access: { Args: never; Returns: boolean }
@@ -586,6 +658,20 @@ export type Database = {
       refund_deposit: { Args: { _deposit_id: string }; Returns: undefined }
       return_deposit: { Args: { _deposit_id: string }; Returns: undefined }
       return_loan: { Args: { _loan_id: string }; Returns: undefined }
+      submit_repair_request: {
+        Args: {
+          _device: string
+          _email: string
+          _first_name: string
+          _issue: string
+          _last_name: string
+          _model: string
+          _phone: string
+          _privacy_accepted: boolean
+          _signature_data: string
+        }
+        Returns: string
+      }
     }
     Enums: {
       deposit_status: "aktiv" | "zurueckgegeben" | "abgeschlossen"
