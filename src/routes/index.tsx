@@ -3,7 +3,6 @@ import { useState } from "react";
 import { AdminLoginDialog } from "@/components/login-dialogs";
 import { ArrowRight, CheckCircle2, Clock3, ShieldCheck, Wrench } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import logo from "@/assets/ipad-service-logo.png.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -22,7 +21,7 @@ function HomePage() {
     <main className="min-h-screen overflow-hidden bg-[#f5f8ff] text-slate-900">
       <header className="mx-auto flex w-full max-w-6xl items-center justify-between px-5 py-5 sm:px-8">
         <button type="button" onClick={() => setAdminLoginOpen(true)} className="flex items-center gap-3 rounded-xl text-left transition hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-4" aria-label="iPad Service Anmeldung öffnen">
-          <img src={logo.url} alt="iPad Service Logo" className="h-12 w-12 object-contain" />
+          <img src="/ipad-service-logo.svg" alt="iPad Service Logo" className="h-12 w-12 object-contain" />
           <span className="text-xl font-bold tracking-tight">iPad Service</span>
         </button>
         <Link to="/reparatur-anfrage" className="text-sm font-semibold text-slate-700 transition hover:text-blue-700">
