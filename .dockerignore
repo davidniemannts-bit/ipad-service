@@ -1,0 +1,12 @@
+# Keep Docker build context small and avoid copying local/generated artifacts.
+.git
+.github
+node_modules
+.output
+dist
+coverage
+.vite
+.turbo
+*.log
+.DS_Store
+# Keep .env available to the build stage: VITE_* values are needed at build time.
